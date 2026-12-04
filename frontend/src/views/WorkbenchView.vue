@@ -15,6 +15,25 @@
       </div>
     </header>
 
+    <div v-if="meta.key === 'photo'" class="module-entry-bar" data-testid="entry-photo-claim">
+      <span>
+        现场拍照缺少检索「未认领封签」的入口？进入照片认领候选，按<strong>拍摄时段 + 袋号</strong>筛选 P1/P2 等候选，
+        挑中一张照片回写封袋补证清单。
+      </span>
+      <RouterLink class="btn primary" to="/photo-claim" data-testid="goto-photo-claim">
+        进入照片认领候选
+      </RouterLink>
+    </div>
+    <div v-if="meta.key === 'bag'" class="module-entry-bar" data-testid="entry-bag-supplement">
+      <span>
+        封袋后需要照片补证？打开<strong>封袋补证清单</strong>：从照片认领候选选片，认领结果自动回写，
+        负责人返回后凭当前有效凭据确认签封，错属可凭拍摄记录更正追查。
+      </span>
+      <RouterLink class="btn primary" to="/bag-supplement" data-testid="goto-bag-supplement">
+        打开封袋补证清单
+      </RouterLink>
+    </div>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
